@@ -1,0 +1,53 @@
+"""
+AAA
+BBB
+CCC
+AYY
+AAA
+ZZZ
+"""
+
+anslst = []
+guesslst = []
+
+# Convert each 3-letter string into a list of 3 characters
+# e.g., "AAA" becomes ['A', 'A', 'A']
+for x in range(3):
+    anslst.append(list(input().strip()))
+
+for x in range(3):
+    guesslst.append(list(input().strip()))
+
+greencount = 0
+yellowcount = 0
+
+for x in range(3):
+    for y in range(3):
+        if guesslst[x][y] == anslst[x][y]:
+            greencount += 1
+          
+            guesslst[x][y] = "."
+            anslst[x][y] = "#"
+
+
+for x in range(3):
+    for y in range(3):
+    
+        if guesslst[x][y] == ".":
+            continue
+            
+      
+        for z in range(3):
+            for w in range(3):
+                if guesslst[x][y] == anslst[z][w]:
+                    yellowcount += 1
+            
+                    guesslst[x][y] = "."
+                    anslst[z][w] = "#"
+                    break
+           
+            if guesslst[x][y] == ".":
+                break
+
+print(greencount)
+print(yellowcount)
