@@ -1,0 +1,106 @@
+"""""""
+Plan:
+1. Test all cases and see which number is bigger for the count
+2. Then test all cases for the second one and see which wins
+3. Then test all possible cases with all numbers for dice c
+4. Dice C is the answer
+""""""
+
+
+def winner(a,b):
+    acount = 0
+    bcount = 0
+    for x in range(4):
+        for y in range(4):
+            if a[x] > b[x]:
+                acount += 1
+            elif a[x] == b[x]:
+                continue
+            else:
+                bcount += 1
+    if acount>bcount:
+        return 2
+    elif acount == bcount:
+        return 0
+    else:
+        return 5
+
+a = [4,5,6,7]
+b = [2,4,5,10]
+
+winnerab = winner(a,b)
+
+newdice = []
+for x in range(1,11):
+    for y in range(x,11):
+        for z in range(y,11):
+            for w in range(z,11):
+                c = [x,y,z,w]
+                newdice.append(c)
+ans = ""no""
+
+
+for x in range(len(newdice)):
+    c = newdice[x]
+
+    winsum = winner(a,b) + winner(b,c) + winner(c,a)
+    if winsum == 6 or winsum == 15:
+        ans = ""yes""
+
+print(ans)
+
+
+"
+"""""""
+AAA
+BBB
+CCC
+AYY
+AAA
+ZZZ
+""""""
+
+anslst = []
+guesslst = []
+
+# Convert each 3-letter string into a list of 3 characters
+# e.g., ""AAA"" becomes ['A', 'A', 'A']
+for x in range(3):
+    anslst.append(list(input().strip()))
+
+for x in range(3):
+    guesslst.append(list(input().strip()))
+
+greencount = 0
+yellowcount = 0
+
+for x in range(3):
+    for y in range(3):
+        if guesslst[x][y] == anslst[x][y]:
+            greencount += 1
+          
+            guesslst[x][y] = "".""
+            anslst[x][y] = ""#""
+
+
+for x in range(3):
+    for y in range(3):
+    
+        if guesslst[x][y] == ""."":
+            continue
+            
+      
+        for z in range(3):
+            for w in range(3):
+                if guesslst[x][y] == anslst[z][w]:
+                    yellowcount += 1
+            
+                    guesslst[x][y] = "".""
+                    anslst[z][w] = ""#""
+                    break
+           
+            if guesslst[x][y] == ""."":
+                break
+
+print(greencount)
+print(yellowcount)"
