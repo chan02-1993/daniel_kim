@@ -1,0 +1,127 @@
+"n = int(input())
+a = input()
+b = input()
+c = input()
+d = input()
+ltsw = []
+for x in range(n):
+    ltsw.append(input())
+
+
+blocks = [a, b, c, d]
+
+for x in range(n):
+    possible = False
+   
+    for i in range(4):
+        for j in range(4):
+            if j == i:
+                continue
+            for k in range(4):
+                if k == i or k == j:
+                    continue
+                for l in range(4):
+                    if l == i or l == j or l == k:
+                        continue
+                    
+                    abcd = [blocks[i], blocks[j], blocks[k], blocks[l]]
+                    count = 0
+                    
+                     
+                    for z in range(len(ltsw[x])):
+                        for y in range(6):
+                            if ltsw[x][z] == abcd[z][y]:
+                                count += 1
+                                break
+                                
+                    if count == len(ltsw[x]):
+                        possible = True
+
+    if possible:
+        print(""YES"")
+    else:
+        print(""NO"")"
+"""""""
+5
+5 1 3 2 4
+4 5 2 1 3
+Plan:
+1. Get the location of the og's in the requirements box
+2. Location of the og's = t
+3. if the first t is bigger than the second t, input it into something else
+4. if not, then add a count because that has to move
+5. Lastly, get the count and print it.
+""""""
+
+n = int(input())
+
+og = list(map(int, input().split()))
+requirements = list(map(int, input().split()))
+
+indexlist = [-1]*(n+1)
+
+for x in range(n):
+    indexlist[requirements[x]] = x
+
+currentmax = -1
+count = 0
+for x in range(n):
+    t = indexlist[og[x]]
+
+    if t>currentmax:
+        currentmax = t
+    else:
+        count+=1
+
+print(count)
+
+
+
+
+
+  
+
+"
+"""""""
+3
+6
+1 2 3 1 1 1
+3
+2 2 3
+5
+0 0 0 0 0
+
+Plan:
+1. Get the sum of the values
+2. Divide it into numbers
+3. Then, get the smallest amount
+4. Then, get the sum of the numbers subtract the divisor from the total number
+if the total number divided by the divisor is bigger than the smallest amount.
+""""""
+
+n = int(input())
+for x in range(n):
+    t = int(input())
+    sn = list(map(int, input().split()))
+    count = sum(sn)
+    if count == 0:
+        print(0)
+        continue
+    for x in range(t, 0, -1):
+        if count%x == 0:
+            target = count//x
+            cursum = 0
+            possible = True
+            for y in range(len(sn)):
+                cursum += sn[y]
+                if cursum == target:
+                    cursum = 0
+                elif cursum>target:
+                    possible = False
+                    break
+            if possible == True:
+                print(t-x)
+                break
+        
+        
+"
