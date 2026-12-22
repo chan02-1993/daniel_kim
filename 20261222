@@ -1,0 +1,26 @@
+
+
+
+s = "GGGHGHHGHHHGHG"
+n = 14
+
+news = ""
+for x in range(n//2):
+    if s[2*x] == s[2*x+1]:
+        continue
+    news+=s[2*x]+s[2*x+1]
+
+lst=[]
+for x in range(len(news)):
+    if news[x]=='G':
+        lst.append(x)
+
+count=0
+for x in range(len(lst)-1):
+    if lst[x]%2!=lst[x+1]%2:
+        count+=1
+
+if lst[-1]%2==0:
+    count+=1
+
+print(count)
