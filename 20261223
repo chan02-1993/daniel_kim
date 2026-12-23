@@ -1,0 +1,122 @@
+"""""""
+14
+GGGHGHHGHHHGHG
+
+Plan:
+1. Group into pairs
+2. Ignore GG, HH pairs
+3. Make GH 0 and HG 1
+4. If previous number is the same to the next, then don't
+change, but if is not the same, add one to the flip count
+5. If at the end, everything is the same,
+but the last number is 0, then add one to the flip count
+if not, then the flip count is the answer.
+""""""
+
+n = int(input())
+
+cows = input()
+
+
+#1. Group into pairs
+pairs = []
+for x in range(0,n,2):
+    #2. Ignore identical pairs
+    if cows[x] != cows[x+1]:
+        templst = [cows[x], cows[x+1]]
+        pairs.append(templst)
+
+
+#3. Make GH 0 and HG 1
+pe = []
+for x in range(len(pairs)):
+    if pairs[x][0] == ""G"":
+        pe.append(0)
+    else:
+        pe.append(1)
+
+
+fc = 0
+for x in range(len(pe)-1):
+    if pe[x] != pe[x+1]:
+        fc += 1
+
+if pe[-1] == 0:
+    print(fc+1)
+else:
+    print(fc)
+
+
+"""""""
+4 5
+..#.
+##.#
+####
+..##
+1 3
+2 3
+4 3
+4 4
+4 4
+Plan:
+1. 
+
+""""""
+
+n, u = map(int, input().split())
+
+cows = []
+for x in range(n):
+    cows.append(input())
+
+cows2 = []
+for x in range(n):
+    temp = []
+    for y in range(n):
+        if cows[x][y] == ""#"":
+            temp.append(1)
+        else:
+            temp.append(0)
+    cows2.append(temp)
+
+
+
+def count(x,y):
+    pos1 = cows2[x][y]
+    pos2 = cows2[x][n-y-1]
+    pos3 = cows2[n-x-1][y]
+    pos4 = cows2[n-x-1][n-y-1]
+    count = pos1 + pos2 + pos3 + pos4
+    return min(count, 4-count)
+
+totalcount = 0
+for x in range(n//2):
+    for y in range(n//2):
+        totalcount += count(x,y)
+
+def switch(x,y):
+    global totalcount
+    totalcount -= count(x, y)
+    if cows2[x][y] == 1:
+        cows2[x][y] = 0
+    else:
+        cows2[x][y] = 1
+    totalcount += count(x,y)
+
+print(totalcount)
+for hello in range(u):
+    x1,y1 = map(int, input().split())
+    switch(x1-1,y1-1)
+    print(totalcount)
+
+
+
+
+
+
+
+        "
+
+
+    
+"
